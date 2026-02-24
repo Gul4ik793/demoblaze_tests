@@ -8,4 +8,6 @@ class InputControl(BaseControl):
     '''
     def __init__(self, page: Page, wrapper: Locator):
         super().__init__(page, wrapper)
-                         # locator('[id*="edit-qty"]'))
+
+    def fill(self, text):
+        self.wrapper.fill(text)

@@ -8,4 +8,3 @@ class ButtonControl(BaseControl):
             Берет кнопки
         '''
         super().__init__(page, wrapper)
-                         # page.locator("#next2"))

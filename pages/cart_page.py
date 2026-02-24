@@ -1,7 +1,8 @@
 from playwright.sync_api import Page
 
-from components.cart import Cart
-from components.form_price import FormPrice
+from components.cart_component import Cart
+from components.confirm_component import Confirm
+from components.form_price_component import FormPrice
 from pages.base_page import BasePage
 
 
@@ -17,3 +18,6 @@ class CartPage(BasePage):
 
     def get_formprice(self):
         return FormPrice(self.page)
+
+    def get_confirm(self):
+        return Confirm(self.page)

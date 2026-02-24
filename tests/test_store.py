@@ -3,7 +3,7 @@ import re
 import allure
 from playwright.sync_api import Page, expect
 
-from components.form_price import FormPrice
+from components.confirm_component import Confirm
 from pages.cart_page import CartPage
 from pages.product_page import ProductPage
 from pages.store_page import StorePage
@@ -15,15 +15,9 @@ def test_stor_page(page: Page):
     stor_page = StorePage(page)
     product_page = ProductPage(page)
     cart_page = CartPage(page)
-    form_price = FormPrice(page)
     with allure.step("Открытие главной страницы сайта"):
         stor_page.open()
         page.wait_for_timeout(1000)
-    # name_order = 'Place Order'
-    # name_purchase = 'Purchase'
-
-        # url = base_page.get_current_url()
-        # expect(url = "https://www.demoblaze.com/")
 
     with allure.step("Кликнуть на пункт «Monitors» каталога слева"):
         page.wait_for_timeout(1000)
@@ -63,19 +57,17 @@ def test_stor_page(page: Page):
         page.wait_for_timeout(1000)
         product_page.get_tbodyid().click_by_text("Add to cart")
         page.wait_for_timeout(1000)
-    #
+
     with allure.step("В верхнем меню кликнуть по пункту «Cart» "):
-        page.wait_for_timeout(1000)
         stor_page.get_narvbarx().click_by_text('Cart')
         page.wait_for_timeout(2000)
 
     with allure.step("Проверка: URL страницы включает cart"):
         expect(page).to_have_url(re.compile('cart'))
 
-    # with allure.step("Проверка: Присутствует название товара «MacBook air»"):
-    #     product_name_locator = cart_page.get_cart().get_name_product().wrapper
-    #     expect(product_name_locator).to_have_text('MacBook air')
-
+    with allure.step("Проверка: Присутствует название товара «MacBook air»"):
+         product_name_locator = cart_page.get_cart().get_nameproduct().wrapper
+         expect(product_name_locator).to_contain_text('MacBook air')
 
     # with allure.step("Проверка: Цена всего заказа равна значению из переменной macPrice "):
     #     page.wait_for_timeout(2000)
@@ -92,15 +84,21 @@ def test_stor_page(page: Page):
         expect(page.locator("#orderModalLabel")).to_be_visible()
 
     with allure.step("Заполнить поля формы тестовыми данными"):
-        form_price.get_form_name().wrapper.fill('Вася')
-        form_price.get_form_city().wrapper.fill('Уфа')
-        form_price.get_form_card().wrapper.fill('1234 5678')
+        cart_page.get_formprice().get_form_name().fill('Вася')
+        cart_page.get_formprice().get_form_city().fill('Уфа')
+        cart_page.get_formprice().get_form_card().fill('1234 5678')
         page.wait_for_timeout(3000)
 
     with allure.step("Кликнуть по кнопке «Purchase» "):
-        form_price.click_by_text('Purchase')
+        cart_page.get_formprice().click_by_text('Purchase')
         page.wait_for_timeout(2000)
 
+    with allure.step('На странице присутствует сообщение «Thank you for your purchase!»'):
+        locator = page.get_by_role("heading", name="Thank you for your purchase!")
+        expect(locator).to_be_visible()
 
+    with allure.step('Кликнуть по кнопке «ОК» в окне об успешном заказе'):
+        cart_page.get_confirm().click_ok('ОК')
 
-
+    with allure.step("Проверка: URL страницы включает index"):
+        expect(page).to_have_url(re.compile('index'))

@@ -10,14 +10,4 @@ class BasePage:
         self.url: str = url
 
     def open(self):
-        '''
-        Открыть url
-        '''
         self.page.goto(self.url)
-
-    # def get_current_url(self):
-    #     '''
-    #     получить текущий url
-    #      '''
-    #     return self.page.url
-
